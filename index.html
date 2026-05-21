@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Ursachen des Bevölkerungsanstiegs in der Industrialisierung</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --danger: #f97373;
+      --success: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 1100px;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(15,23,42,0.98));
+      border-radius: 24px;
+      border: 1px solid rgba(148,163,184,0.25);
+      box-shadow:
+        0 0 0 1px rgba(15,23,42,0.9),
+        0 30px 80px rgba(0,0,0,0.7);
+      padding: 28px 26px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Deko-Glows */
+    .glow {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(40px);
+      opacity: 0.6;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      animation: float 18s ease-in-out infinite alternate;
+    }
+    .glow.blue {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(56,189,248,0.7), transparent 70%);
+      top: -80px;
+      right: -40px;
+    }
+    .glow.purple {
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(129,140,248,0.7), transparent 70%);
+      bottom: -60px;
+      left: -40px;
+      animation-delay: -6s;
+    }
+
+    @keyframes float {
+      0% { transform: translate3d(0,0,0) scale(1); }
+      100% { transform: translate3d(20px,-10px,0) scale(1.05); }
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .title-block {
+      max-width: 640px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 2.4vw, 2.3rem);
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: radial-gradient(circle at top left, rgba(148,163,184,0.25), transparent 55%);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(56,189,248,0.9);
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .stat-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-chip span.value {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 880px) {
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Linke Spalte: Ursachen-Karten */
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      position: relative;
+      background: radial-gradient(circle at top left, rgba(15,23,42,1), rgba(15,23,42,0.96));
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.35);
+      padding: 12px 12px 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15,23,42,0.9);
+      border-color: rgba(56,189,248,0.7);
+      background: radial-gradient(circle at top left, rgba(15,23,42,1), rgba(15,23,42,0.98));
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      color: var(--muted);
+    }
+
+    .icon-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(56,189,248,0.2), transparent 70%);
+      border: 1px solid rgba(56,189,248,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--accent);
+      box-shadow: 0 0 12px rgba(56,189,248,0.7);
+    }
+
+    .card-body {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .tag-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.7rem;
+    }
+
+    .tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--muted);
+    }
+
+    /* Timeline / Verlauf */
+    .timeline {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px dashed rgba(148,163,184,0.5);
+      background: radial-gradient(circle at top left, rgba(15,23,42,0.9), rgba(15,23,42,0.96));
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .timeline-bar {
+      position: relative;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(31,41,55,0.9);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .timeline-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #22c55e, #38bdf8, #a855f7);
+      background-size: 200% 100%;
+      animation: progress 16s linear infinite;
+    }
+
+    @keyframes progress {
+      0% { transform: translateX(-60%); }
+      100% { transform: translateX(0%); }
+    }
+
+    .timeline-points {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Rechte Spalte: Info + Quiz */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-box {
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.12), rgba(15,23,42,0.98));
+      padding: 12px 12px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .info-box strong {
+      color: var(--text);
+    }
+
+    .info-highlight {
+      margin-top: 8px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(56,189,248,0.4);
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+    }
+
+    .info-highlight span.icon {
+      font-size: 1rem;
+    }
+
+    .quiz-box {
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.16), rgba(15,23,42,0.98));
+      padding: 12px;
+      font-size: 0.85rem;
+    }
+
+    .quiz-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .quiz-options {
+      display: flex; 
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .quiz-option {
+ color: var(--text);
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: rgba(15,23,42,0.96);
+      transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.15s ease;
+    }
+
+    .quiz-option:hover {
+      border-color: rgba(56,189,248,0.7);
+      background: rgba(15,23,42,1);
+      transform: translateY(-1px);
+    }
+
+    .quiz-option span.label {
+      flex: 1;
+    }
+
+    .quiz-option span.bullet {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--text);
+    }
+
+    .quiz-option.correct {
+      border-color: rgba(74,222,128,0.9);
+      background: rgba(22,163,74,0.18);
+    }
+
+    .quiz-option.incorrect {
+      border-color: rgba(248,113,113,0.9);
+      background: rgba(185,28,28,0.18);
+    }
+
+    .quiz-feedback {
+      font-size: 0.8rem;
+      min-height: 18px;
+    }
+
+    .quiz-feedback.ok {
+      color: var(--text);
+    }
+
+    .quiz-feedback.bad {
+      color: var(--danger);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    .legend-dot.green {
+      background: #22c55e;
+    }
+
+    .legend-dot.blue {
+      background: #38bdf8;
+    }
+
+    .legend-dot.purple {
+      background: #a855f7;
+    }
+
+    footer {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.96);
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="glow blue"></div>
+  <div class="glow purple"></div>
+
+  <header>
+    <div class="title-block">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        INDUSTRIALISIERUNG · 19. JAHRHUNDERT
+      </div>
+      <h1>
+        Ursachen des Bevölkerungsanstiegs
+      </h1>
+      <p class="subtitle">
+        Warum explodierte die Bevölkerung Europas im Zeitalter der Industrialisierung? Interaktive Übersicht mit kurzen Erklärungen.
+      </p>
+    </div>
+    <div class="stat-chip">
+      <span>Europa um 1800 → 1900:</span>
+      <span class="value">ca. 190 Mio. → 400+ Mio. Menschen</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Linke Spalte: Ursachen-Karten -->
+    <section>
+      <div class="section-title">Zentrale Ursachen</div>
+      <div class="cards">
+        <article class="card" data-key="medizin">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="icon-circle">⚕</div>
+              Bessere Medizin & Hygiene
+            </div>
+            <span class="pill">Sterblichkeit ↓</span>
+          </div>
+          <div class="card-body">
+            Fortschritte in der Medizin (z.&nbsp;B. Impfungen) und verbesserte Hygiene
+            (Kanalisation, sauberes Trinkwasser, Müllabfuhr) senkten die Sterblichkeit
+            deutlich – besonders bei Kindern.
+            <div class="tag-row">
+              <span class="tag">Kindersterblichkeit sinkt</span>
+              <span class="tag">Lebenserwartung steigt</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-key="ernaehrung">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="icon-circle">🌾</div>
+              Verbesserte Ernährung & Landwirtschaft
+            </div>
+            <span class="pill">Hungersnöte ↓</span>
+          </div>
+          <div class="card-body">
+            Neue Anbaumethoden, Fruchtwechsel und bessere Transportwege sorgten für
+            stabilere Nahrungsmittelversorgung. Hungersnöte wurden seltener, mehr
+            Menschen konnten dauerhaft ernährt werden.
+            <div class="tag-row">
+              <span class="tag">Agrarreformen</span>
+              <span class="tag">Produktivität ↑</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-key="familie">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="icon-circle">👨‍👩‍👧‍👦</div>
+              Hohe Geburtenraten & frühe Heirat
+            </div>
+            <span class="pill">Geburten ↑</span>
+          </div>
+          <div class="card-body">
+            Viele Paare heirateten jung und bekamen zahlreiche Kinder. In vielen
+            Regionen war Geburtenkontrolle noch kaum verbreitet – bei sinkender
+            Sterblichkeit führte das zu starkem Wachstum.
+            <div class="tag-row">
+              <span class="tag">Große Familien</span>
+              <span class="tag">Traditionelle Rollen</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-key="industrie">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="icon-circle">🏭</div>
+              Industrialisierung & Arbeit in der Stadt
+            </div>
+            <span class="pill">Migration → Städte</span>
+          </div>
+          <div class="card-body">
+            Fabriken boten neue Arbeitsplätze. Viele Menschen zogen vom Land in die
+            Städte. Trotz harter Bedingungen sicherte ein regelmäßiger Lohn oft das
+            Überleben ganzer Familien.
+            <div class="tag-row">
+              <span class="tag">Landflucht</span>
+              <span class="tag">Urbanisierung</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-key="politik">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="icon-circle">🕊</div>
+              Relativ stabile politische Lage
+            </div>
+            <span class="pill">Kriege ↓ (phasenweise)</span>
+          </div>
+          <div class="card-body">
+            Trotz Konflikten gab es im 19. Jahrhundert in vielen Regionen längere
+            Phasen ohne große, flächendeckende Kriege. Weniger Kriegsopfer bedeuteten
+            ebenfalls mehr Überlebende.
+            <div class="tag-row">
+              <span class="tag">Weniger Massensterben</span>
+              <span class="tag">Staatliche Reformen</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-key="struktur">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="icon-circle">📈</div>
+              Strukturwandel & soziale Frage
+            </div>
+            <span class="pill">Pauperismus</span>
+          </div>
+          <div class="card-body">
+            Die alte ständische Ordnung löste sich auf. Trotz wachsender Armut in
+            den Städten (Pauperismus) blieb die Bevölkerung insgesamt hoch – es
+            fehlten soziale Sicherungssysteme, aber auch Geburtenbegrenzung.
+            <div class="tag-row">
+              <span class="tag">Klassenkonflikte</span>
+              <span class="tag">Arbeiterbewegung</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-header">
+          <span>Verlauf des Bevölkerungswachstums</span>
+          <span>Europa · ca. 1750–1900</span>
+        </div>
+        <div class="timeline-bar">
+          <div class="timeline-fill"></div>
+        </div>
+        <div class="timeline-points">
+          <span>1750: Beginn der Veränderungen</span>
+          <span>1800: Wachstum beschleunigt</span>
+          <span>1900: „Bevölkerungsexplosion“</span>
+        </div>
+        <div class="legend">
+          <span><span class="legend-dot green"></span> Sterblichkeit sinkt</span>
+          <span><span class="legend-dot blue"></span> Geburten bleiben hoch</span>
+          <span><span class="legend-dot purple"></span> Industrialisierung verstärkt Trend</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rechte Spalte -->
+    <aside class="side-panel">
+      <div class="info-box" id="infoBox">
+        <strong>Klicke auf eine Ursache links</strong>, um sie dir beim Erklären zu merken.
+        Jede Karte steht für einen wichtigen Baustein des Bevölkerungsanstiegs
+        im 19. Jahrhundert.
+        <div class="info-highlight">
+          <span class="icon">💡</span>
+          <span>
+            Merksatz: <strong>Weniger Menschen sterben</strong> + <strong>gleich viele oder mehr Kinder werden geboren</strong> = Bevölkerung wächst.
+          </span>
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-title">Mini-Quiz</div>
+        <div class="quiz-question">
+          Welche Kombination beschreibt den Bevölkerungsanstieg in der Industrialisierung am besten?
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-correct="false">
+            <span class="label">Sterblichkeit steigt, Geburten sinken</span>
+            <span class="bullet">A</span>
+          </button>
+          <button class="quiz-option" data-correct="true">
+            <span class="label">Sterblichkeit sinkt, Geburten bleiben hoch</span>
+            <span class="bullet">B</span>
+          </button>
+          <button class="quiz-option" data-correct="false">
+            <span class="label">Sterblichkeit und Geburten bleiben gleich</span>
+            <span class="bullet">C</span>
+          </button>
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+
+      <div class="info-box">
+        <strong>Hinweis für dein Heft / Plakat:</strong><br>
+        Du kannst die Karten links als Stichworte nutzen und daraus ein Schaubild
+        erstellen: in die Mitte „Bevölkerungsanstieg“ schreiben und die Ursachen
+        als Pfeile darum herum anordnen.
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="footer-pill">
+      Tipp: Nutze die Begriffe <em>Industrialisierung</em>, <em>Pauperismus</em>, <em>Landflucht</em> und
+      <em>soziale Frage</em> in deinen eigenen Sätzen.
+    </div>
+    <div class="footer-pill">
+      © Schulprojekt – Ursachen des Bevölkerungsanstiegs im 19. Jahrhundert
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Interaktive Info-Box: Text ändert sich je nach geklickter Karte
+  const infoBox = document.getElementById('infoBox');
+  const cards = document.querySelectorAll('.card');
+
+  const infoTexts = {
+    medizin: "Durch Impfungen, bessere Ärzte und Hygiene (z. B. Kanalisation, sauberes Wasser) starben deutlich weniger Menschen – vor allem Kinder. Die Lebenserwartung stieg, die Bevölkerung wuchs.",
+    ernaehrung: "Effizientere Landwirtschaft, neue Anbaumethoden und bessere Transportwege sorgten für mehr und stabilere Nahrung. Hungersnöte wurden seltener, mehr Menschen konnten überleben.",
+    familie: "Viele Paare heirateten jung und bekamen viele Kinder. Da gleichzeitig weniger Menschen starben, führte das zu einem starken Bevölkerungsanstieg.",
+    industrie: "Die Industrialisierung schuf neue Arbeitsplätze in Fabriken. Menschen zogen in die Städte, bekamen dort Lohn – trotz Armut konnten viele Familien überleben und Kinder großziehen.",
+    politik: "Phasenweise weniger große Kriege bedeuteten weniger Tote durch Gewalt und Zerstörung. Zusammen mit Reformen stabilisierte das in vielen Regionen das Bevölkerungswachstum.",
+    struktur: "Die alte ständische Ordnung zerbrach, soziale Sicherungssysteme fehlten. Trotz Armut (Pauperismus) blieb die Bevölkerung hoch, weil es kaum Geburtenbegrenzung gab und viele Kinder geboren wurden."
+  };
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const key = card.getAttribute('data-key');
+      const text = infoTexts[key] || "";
+      infoBox.innerHTML = `
+        <strong>Ausgewählte Ursache:</strong><br>${text}
+        <div class="info-highlight">
+          <span class="icon">🧠</span>
+          <span>Überlege: Wie wirkt diese Ursache zusammen mit den anderen? Notiere dir ein eigenes Beispiel.</span>
+        </div>
+      `;
+    });
+  });
+
+  // Quiz-Logik
+  const quizOptions = document.querySelectorAll('.quiz-option');
+  const quizFeedback = document.getElementById('quizFeedback');
+
+  quizOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      quizOptions.forEach(o => {
+        o.classList.remove('correct', 'incorrect');
+      });
+
+      const isCorrect = option.getAttribute('data-correct') === 'true';
+      if (isCorrect) {
+        option.classList.add('correct');
+        quizFeedback.textContent = "Richtig! Genau diese Kombination erklärt den starken Bevölkerungsanstieg.";
+        quizFeedback.classList.remove('bad');
+        quizFeedback.classList.add('ok');
+      } else {
+        option.classList.add('incorrect');
+        quizFeedback.textContent = "Nicht ganz. Überlege noch einmal: Was passiert, wenn weniger Menschen sterben, aber viele Kinder geboren werden?";
+        quizFeedback.classList.remove('ok');
+        quizFeedback.classList.add('bad');
+      }
+    });
+  });
+</script>
+</body>
+</html>
